@@ -1,0 +1,2 @@
+# textcountwithrightclick
+右クリックでテキストをカウント
