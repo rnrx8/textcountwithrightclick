@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <title>文字数カウンター</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        padding: 16px;
+      }
+      textarea {
+        width: 100%;
+        height: 150px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>文字数カウンター</h1>
+    <p>文字数: <span id="len">0</span></p>
+    <textarea id="text"></textarea>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const text = params.get("q") ?? "";
+      const textarea = document.getElementById("text");
+      const lenEl = document.getElementById("len");
+
+      textarea.value = text;
+      lenEl.textContent = [...text].length;
+
+      textarea.addEventListener("input", () => {
+        lenEl.textContent = [...textarea.value].length;
+      });
+    </script>
+  </body>
+</html>
